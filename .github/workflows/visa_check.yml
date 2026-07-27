@@ -2,9 +2,8 @@ name: Visa Slot & Prediction Monitor
 
 on:
   schedule:
-    # Runs automatically every 5 minutes 24/7
     - cron: '*/5 * * * *'
-  workflow_dispatch: # Allows manual trigger anytime from GitHub UI
+  workflow_dispatch:
 
 jobs:
   run-visa-bot:
@@ -23,4 +22,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run Visa Bot Scan
+        timeout-minutes: 1 # Hard stop so it can never hang past 60s
+        env:
+          PYTHONUNBUFFERED: "1" # Forces live real-time terminal output
         run: python visa_bot.py
