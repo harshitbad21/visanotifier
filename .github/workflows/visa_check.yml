@@ -1,0 +1,26 @@
+name: Visa Slot & Prediction Monitor
+
+on:
+  schedule:
+    # Runs automatically every 5 minutes 24/7
+    - cron: '*/5 * * * *'
+  workflow_dispatch: # Allows manual trigger anytime from GitHub UI
+
+jobs:
+  run-visa-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Visa Bot Scan
+        run: python visa_bot.py
