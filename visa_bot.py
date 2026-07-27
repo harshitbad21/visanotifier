@@ -174,12 +174,9 @@ def check_live_slots():
 
 
 # ==========================================
-# 3. MAIN LOOP
+# 3. MAIN EXECUTION
 # ==========================================
 if __name__ == "__main__":
-    print("🚀 Dual-Engine Visa Bot active!")
-    send_telegram_alert("✅ *Dual-Engine Visa Monitor & Wave Detector ACTIVE!*")
-
-    while True:
-        check_live_slots()
-        time.sleep(60)
+    print("🚀 Running Dual-Engine Visa Check...")
+    # Runs the check once per scheduled workflow execution
+    check_live_slots()
