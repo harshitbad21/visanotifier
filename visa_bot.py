@@ -1,3 +1,4 @@
+import sys
 import datetime
 import time
 from curl_cffi import requests
@@ -178,5 +179,10 @@ def check_live_slots():
 # ==========================================
 if __name__ == "__main__":
     print("🚀 Running Dual-Engine Visa Check...")
-    # Runs the check once per scheduled workflow execution
-    check_live_slots()
+    try:
+        check_live_slots()
+    except Exception as e:
+        print(f"Error during execution: {e}")
+    finally:
+        print("Done. Exiting process.")
+        sys.exit(0)  # Forces GitHub Actions to close the process immediately
